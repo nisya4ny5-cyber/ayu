@@ -1,0 +1,155 @@
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selamat Ulang Tahun</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: linear-gradient(135deg, #ffc0cb, #ff99cc);
+      overflow: hidden;
+    }canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.container {
+  margin-top: 100px;
+  animation: fadeIn 1s ease;
+}
+
+h1 {
+  font-size: 2.5em;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  margin: 10px;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.yes {
+  background-color: #ff69b4;
+  color: white;
+}
+
+.yes:hover {
+  transform: scale(1.1);
+}
+
+.no {
+  background-color: #ccc;
+  position: absolute;
+}
+
+img {
+  width: 200px;
+  margin-top: 20px;
+  animation: float 2s infinite ease-in-out;
+}
+
+.hidden {
+  display: none;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(20px);} 
+  to {opacity: 1; transform: translateY(0);} 
+}
+
+@keyframes float {
+  0% { transform: translateY(0px);} 
+  50% { transform: translateY(-10px);} 
+  100% { transform: translateY(0px);} 
+}
+
+  </style>
+</head>
+<body><canvas id="confetti"></canvas>
+
+<audio id="music" src="https://www.bensound.com/bensound-music/bensound-happyrock.mp3"></audio>
+
+  <div class="container" id="main">
+    <h1>Mau lihat kejutan ulang tahun? 🎂</h1>
+    <button class="yes" onclick="pilihYes()">Yes</button>
+    <button class="no" id="noBtn" onmouseover="lari()">No</button>
+  </div>  <div class="container hidden" id="sad">
+    <h1>Aku sedih 😢 pilih YES dong...</h1>
+    <button class="yes" onclick="pilihYes()">Ya deh</button>
+  </div>  <div class="container hidden" id="happy">
+    <h1>🎉 Selamat Ulang Tahun! 🎉</h1>
+    <p>Semoga panjang umur, sehat selalu, dan bahagia terus! 💖</p>
+    <img src="https://i.imgur.com/6X12F5H.png" alt="boneka lucu">
+  </div>  <script>
+    function pilihYes() {
+      document.getElementById("main").classList.add("hidden");
+      document.getElementById("sad").classList.add("hidden");
+      document.getElementById("happy").classList.remove("hidden");
+      document.getElementById("music").play();
+      startConfetti();
+    }
+
+    function pilihNo() {
+      document.getElementById("main").classList.add("hidden");
+      document.getElementById("sad").classList.remove("hidden");
+    }
+
+    function lari() {
+      let btn = document.getElementById("noBtn");
+      let x = Math.random() * window.innerWidth;
+      let y = Math.random() * window.innerHeight;
+      btn.style.left = x + "px";
+      btn.style.top = y + "px";
+    }
+
+    // CONFETTI
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let pieces = [];
+
+    function randomColor() {
+      const colors = ["#ff69b4", "#ffd700", "#00ffff", "#ff4500", "#adff2f"];
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    function createConfetti() {
+      for (let i = 0; i < 150; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          w: 10,
+          h: 10,
+          color: randomColor(),
+          speed: Math.random() * 3 + 2
+        });
+      }
+    }
+
+    function updateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces.forEach(p => {
+        p.y += p.speed;
+        if (p.y > canvas.height) p.y = -10;
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x, p.y, p.w, p.h);
+      });
+      requestAnimationFrame(updateConfetti);
+    }
+
+    function startConfetti() {
+      createConfetti();
+      updateConfetti();
+    }
+  </script></body>
+  </html>
